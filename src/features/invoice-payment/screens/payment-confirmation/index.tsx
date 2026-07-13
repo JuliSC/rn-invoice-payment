@@ -1,9 +1,10 @@
-import { Text, View } from 'react-native';
+import { PrimaryButton } from '@/shared/components/primary-button';
+import { View } from 'react-native';
 
 export const PaymentConfirmationScreen = () => {
   return (
     <View>
-      <Text>Payments</Text>
+      <PrimaryButton title={'Pay Invoice'} onPress={() => {}} />
     </View>
   );
 };
