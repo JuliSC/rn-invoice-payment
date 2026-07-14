@@ -52,10 +52,7 @@ export const PaymentConfirmationScreen = () => {
       <TextField
         value={receiverName}
         placeholder="Receiver..."
-        onChangeText={(value: string) => {
-          console.log(value);
-          setReceiverName(value);
-        }}
+        onChangeText={setReceiverName}
       />
       <NumberField
         value={amount}
