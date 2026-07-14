@@ -1,3 +1,4 @@
+import { useDocumentScanner } from '@/features/document-scanning/hooks/use-scan-document';
 import { DateField } from '@/shared/components/date-field';
 import { ImagePicker } from '@/shared/components/image-picker';
 import { NumberField } from '@/shared/components/number-field';
@@ -53,6 +54,10 @@ export const PaymentConfirmationScreen = () => {
     }
   }, []);
 
+  const { openScanner } = useDocumentScanner({
+    onDocumentScanned: processPickedImage,
+  });
+
   return (
     <View>
       <TextField
@@ -76,6 +81,7 @@ export const PaymentConfirmationScreen = () => {
         options={paymentOptions}
       />
       <ImagePicker onImagePicked={processPickedImage} />
+      <PrimaryButton title={'Scan Invoice'} onPress={openScanner} />
       <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
     </View>
   );
