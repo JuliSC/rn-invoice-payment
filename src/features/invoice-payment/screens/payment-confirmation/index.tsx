@@ -1,12 +1,12 @@
 import { useDocumentScanner } from '@/features/document-scanning/hooks/use-scan-document';
 import { DateField } from '@/shared/components/date-field';
-import { ImagePicker } from '@/shared/components/image-picker';
 import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { Screen } from '@/shared/components/screen';
 import { TextField } from '@/shared/components/text-field';
 import { Spacing } from '@/shared/constants/theme';
+import { usePickImage } from '@/shared/hooks/use-pick-image';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -60,6 +60,8 @@ export const PaymentConfirmationScreen = () => {
     onDocumentScanned: processPickedImage,
   });
 
+  const { pickImage } = usePickImage({ onImagePicked: processPickedImage });
+
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.container}>
@@ -83,10 +85,7 @@ export const PaymentConfirmationScreen = () => {
           onValueChange={handleValueChange}
           options={paymentOptions}
         />
-        <ImagePicker
-          title="📄 Auto-fill from image"
-          onImagePicked={processPickedImage}
-        />
+        <PrimaryButton title={'📄 Auto-fill from image'} onPress={pickImage} />
         <PrimaryButton title={'📸 Scan Invoice'} onPress={openScanner} />
       </ScrollView>
       <View>
