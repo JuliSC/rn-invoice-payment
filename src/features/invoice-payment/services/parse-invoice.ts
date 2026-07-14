@@ -16,7 +16,7 @@ const RECEIVER_LABELS = [
 
 const TOTAL_LABELS = ['grand total', 'total', 'amount due'] as const;
 
-const DUE_DATE_LABELS = ['due date', 'payment due', 'due'] as const;
+const DUE_DATE_LABELS = ['due date', 'payment due', 'pay by', 'due'] as const;
 
 function parseReceiverName(blocks: OcrBlock[]): string | undefined {
   for (const block of blocks) {
