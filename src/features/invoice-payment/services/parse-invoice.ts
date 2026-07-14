@@ -82,18 +82,46 @@ function parseAmount(blocks: OcrBlock[]) {
   return parseCurrency(amountBlock.text);
 }
 
+const MONTHS = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+] as const;
+
+function parseNumericDate(text: string): Date | undefined {
+  const match = text.match(/(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+  if (!match) return;
+
+  const [, day, month, year] = match;
+  return new Date(Number(year), Number(month) - 1, Number(day));
+}
+
+function parseWrittenDate(text: string): Date | undefined {
+  const match = text.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+
+  if (!match) return;
+
+  const [, dayStr, monthName, yearStr] = match;
+  const monthIndex = MONTHS.findIndex((m) => m.startsWith(monthName));
+
+  if (monthIndex === -1) return;
+
+  return new Date(Number(yearStr), monthIndex, Number(dayStr));
+}
+
 function parseDate(text: string): Date | undefined {
   const normalized = text.replace(/O/g, '0');
 
-  const match = normalized.match(/(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
-
-  if (!match) {
-    return;
-  }
-
-  const [, day, month, year] = match;
-
-  return new Date(Number(year), Number(month) - 1, Number(day));
+  return parseNumericDate(normalized) ?? parseWrittenDate(normalized);
 }
 
 function parseDueDate(blocks: OcrBlock[]): Date | undefined {
