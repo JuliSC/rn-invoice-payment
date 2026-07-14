@@ -2,9 +2,9 @@ import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { TextField } from '@/shared/components/text-field';
+import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { PaymentSuccessCard } from '../../components/payment-success-card';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 
 type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
@@ -20,7 +20,10 @@ export const PaymentConfirmationScreen = () => {
   const [amount, setAmount] = useState<number | undefined>(undefined);
   const [selectedPaymentOption, setSelectedPaymentOption] =
     useState<PaymentOption>('pay-now');
-  const { mutate, data } = usePayInvoice();
+
+  const { mutate } = usePayInvoice({
+    onSuccess: () => router.push('/payment-success'),
+  });
 
   const dueDate = useMemo(() => {
     switch (selectedPaymentOption) {
@@ -65,16 +68,6 @@ export const PaymentConfirmationScreen = () => {
         options={paymentOptions}
       />
       <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
-      {data && (
-        <PaymentSuccessCard
-          paymentId={data.paymentId}
-          success={data.success}
-          paymentOption={data.paymentOption}
-          receiverName={data.receiverName}
-          amount={data.amount}
-          dueDate={data.dueDate}
-        />
-      )}
     </View>
   );
 };
