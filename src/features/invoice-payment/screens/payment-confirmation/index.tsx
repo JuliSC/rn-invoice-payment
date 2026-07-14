@@ -1,4 +1,3 @@
-import { useDocumentScanner } from '@/features/document-scanning/hooks/use-scan-document';
 import { DateField } from '@/shared/components/date-field';
 import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
@@ -7,6 +6,7 @@ import { Screen } from '@/shared/components/screen';
 import { TextField } from '@/shared/components/text-field';
 import { Spacing } from '@/shared/constants/theme';
 import { usePickImage } from '@/shared/hooks/use-pick-image';
+import { useDocumentScanner } from '@/shared/hooks/use-scan-document';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
