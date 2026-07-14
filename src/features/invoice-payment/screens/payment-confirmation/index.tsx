@@ -1,9 +1,10 @@
+import { DateField } from '@/shared/components/date-field';
 import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { TextField } from '@/shared/components/text-field';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 
@@ -18,6 +19,7 @@ const paymentOptions: { label: string; value: PaymentOption }[] = [
 export const PaymentConfirmationScreen = () => {
   const [receiverName, setReceiverName] = useState('');
   const [amount, setAmount] = useState<number | undefined>(undefined);
+  const [dueDate, setDueDate] = useState(new Date());
   const [selectedPaymentOption, setSelectedPaymentOption] =
     useState<PaymentOption>('pay-now');
 
@@ -25,21 +27,9 @@ export const PaymentConfirmationScreen = () => {
     onSuccess: () => router.push('/payment-success'),
   });
 
-  const dueDate = useMemo(() => {
-    switch (selectedPaymentOption) {
-      case 'pay-in-30-days':
-        const dueDate = new Date();
-        dueDate.setDate(dueDate.getDate() + 30);
-        return dueDate.toISOString();
-      case 'pay-now':
-      case 'split-12-months':
-        return new Date().toISOString();
-    }
-  }, [selectedPaymentOption]);
-
   const handlePayInvoice = useCallback(() => {
     mutate({
-      dueDate,
+      dueDate: dueDate.toISOString(),
       amount: amount ?? 0,
       receiverName,
       paymentOption: selectedPaymentOption,
@@ -61,6 +51,11 @@ export const PaymentConfirmationScreen = () => {
         value={amount}
         placeholder="Amount..."
         onChangeValue={setAmount}
+      />
+      <DateField
+        title="Select date"
+        value={dueDate}
+        onValueChange={setDueDate}
       />
       <RadioGroup
         value={selectedPaymentOption}
