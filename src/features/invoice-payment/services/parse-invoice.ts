@@ -4,7 +4,7 @@ import { OcrBlock } from '@/shared/types/ocr';
 export type ParsedInvoice = {
   receiverName?: string;
   amount?: number;
-  dueDate?: string;
+  dueDate?: Date;
 };
 
 const RECEIVER_LABELS = [
@@ -96,7 +96,7 @@ function parseDate(text: string): Date | undefined {
   return new Date(Number(year), Number(month) - 1, Number(day));
 }
 
-function parseDueDate(blocks: OcrBlock[]): string | undefined {
+function parseDueDate(blocks: OcrBlock[]): Date | undefined {
   for (const block of blocks) {
     for (const line of block.lines) {
       const text = line.text;
@@ -112,7 +112,7 @@ function parseDueDate(blocks: OcrBlock[]): string | undefined {
         const date = parseDate(match[1]);
 
         if (date) {
-          return date.toISOString();
+          return date;
         }
       }
     }
