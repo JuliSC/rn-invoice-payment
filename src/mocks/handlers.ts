@@ -18,6 +18,9 @@ export const handlers: MockHandler[] = [
         {
           success: true,
           paymentId: Math.floor(Math.random() * 1000000),
+          receiverName: data.receiverName,
+          amount: data.amount,
+          dueDate: data.dueDate,
           paymentOption: data.paymentOption,
         },
       ];
