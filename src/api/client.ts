@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { create } from 'axios';
 import AxiosMockAdapter from 'axios-mock-adapter';
 
 import { axiosMockAdapterMethodMap } from '@/mocks/axios-mock-method-map';
@@ -9,7 +9,7 @@ export interface ApiClient {
   post<TResponse, TBody>(path: string, body: TBody): Promise<TResponse>;
 }
 
-const api = axios.create({
+const api = create({
   baseURL: API_CONFIG.BASE_URL,
   headers: {
     Accept: 'application/json',
