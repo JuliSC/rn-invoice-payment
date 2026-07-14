@@ -10,12 +10,15 @@ export const handlers: MockHandler[] = [
   {
     endpoint: '/default/CaseStudy_Dummy_Endpoint',
     method: 'POST',
-    response: () => {
+    response: (config) => {
+      const data = JSON.parse(config.data);
+
       return [
         200,
         {
           success: true,
           paymentId: Math.floor(Math.random() * 1000000),
+          paymentOption: data.paymentOption,
         },
       ];
     },
