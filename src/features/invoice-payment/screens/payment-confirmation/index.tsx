@@ -1,4 +1,5 @@
 import { DateField } from '@/shared/components/date-field';
+import { ImagePicker } from '@/shared/components/image-picker';
 import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
@@ -7,6 +8,7 @@ import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
+import { parseInvoice } from '../../services/parse-invoice';
 
 type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
 
@@ -40,6 +42,17 @@ export const PaymentConfirmationScreen = () => {
     setSelectedPaymentOption(value);
   }, []);
 
+  const processPickedImage = useCallback(async (uri: string) => {
+    try {
+      const result = await parseInvoice(uri);
+      if (result.amount) setAmount(result.amount);
+      if (result.receiverName) setReceiverName(result.receiverName);
+      if (result.dueDate) setDueDate(result.dueDate);
+    } catch (error) {
+      console.error('Error recognizing text:', error);
+    }
+  }, []);
+
   return (
     <View>
       <TextField
@@ -62,6 +75,7 @@ export const PaymentConfirmationScreen = () => {
         onValueChange={handleValueChange}
         options={paymentOptions}
       />
+      <ImagePicker onImagePicked={processPickedImage} />
       <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
     </View>
   );
