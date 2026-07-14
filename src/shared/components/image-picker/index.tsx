@@ -14,11 +14,12 @@ import {
 } from 'react-native';
 
 interface Props {
+  title?: string;
   style?: StyleProp<ViewStyle>;
   onImagePicked?: (uri: string) => void;
 }
 
-export const ImagePicker = ({ style, onImagePicked }: Props) => {
+export const ImagePicker = ({ title, style, onImagePicked }: Props) => {
   const theme = useTheme();
 
   const pickImage = async () => {
@@ -47,7 +48,7 @@ export const ImagePicker = ({ style, onImagePicked }: Props) => {
       style={[styles.button, { backgroundColor: theme.primary }, style]}
       onPress={pickImage}
     >
-      <Text>📄</Text>
+      <Text style={styles.buttonText}>{title}</Text>
     </Pressable>
   );
 };

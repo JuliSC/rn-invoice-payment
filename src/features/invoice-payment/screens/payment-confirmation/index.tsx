@@ -6,8 +6,10 @@ import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { Screen } from '@/shared/components/screen';
 import { TextField } from '@/shared/components/text-field';
+import { Spacing } from '@/shared/constants/theme';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 import { parseInvoice } from '../../services/parse-invoice';
 
@@ -60,29 +62,42 @@ export const PaymentConfirmationScreen = () => {
 
   return (
     <Screen>
-      <TextField
-        value={receiverName}
-        placeholder="Receiver..."
-        onChangeText={setReceiverName}
-      />
-      <NumberField
-        value={amount}
-        placeholder="Amount..."
-        onChangeValue={setAmount}
-      />
-      <DateField
-        title="Select date"
-        value={dueDate}
-        onValueChange={setDueDate}
-      />
-      <RadioGroup
-        value={selectedPaymentOption}
-        onValueChange={handleValueChange}
-        options={paymentOptions}
-      />
-      <ImagePicker onImagePicked={processPickedImage} />
-      <PrimaryButton title={'Scan Invoice'} onPress={openScanner} />
-      <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
+      <ScrollView contentContainerStyle={styles.container}>
+        <TextField
+          value={receiverName}
+          placeholder="Receiver..."
+          onChangeText={setReceiverName}
+        />
+        <NumberField
+          value={amount}
+          placeholder="Amount..."
+          onChangeValue={setAmount}
+        />
+        <DateField
+          title="Select date"
+          value={dueDate}
+          onValueChange={setDueDate}
+        />
+        <RadioGroup
+          value={selectedPaymentOption}
+          onValueChange={handleValueChange}
+          options={paymentOptions}
+        />
+        <ImagePicker
+          title="📄 Auto-fill from image"
+          onImagePicked={processPickedImage}
+        />
+        <PrimaryButton title={'📸 Scan Invoice'} onPress={openScanner} />
+      </ScrollView>
+      <View>
+        <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
+      </View>
     </Screen>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    gap: Spacing.three,
+  },
+});
