@@ -3,7 +3,8 @@ import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { TextField } from '@/shared/components/text-field';
 import { useCallback, useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { PaymentSuccessCard } from '../../components/payment-success-card';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 
 type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
@@ -67,12 +68,16 @@ export const PaymentConfirmationScreen = () => {
         options={paymentOptions}
       />
       <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
-      <Text>{data?.paymentId}</Text>
-      <Text>{data?.success ? 'Success!' : 'Failure'}</Text>
-      <Text>{data?.paymentOption}</Text>
-      <Text>{data?.receiverName}</Text>
-      <Text>{data?.amount}</Text>
-      <Text>{data?.dueDate}</Text>
+      {data && (
+        <PaymentSuccessCard
+          paymentId={data.paymentId}
+          success={data.success}
+          paymentOption={data.paymentOption}
+          receiverName={data.receiverName}
+          amount={data.amount}
+          dueDate={data.dueDate}
+        />
+      )}
     </View>
   );
 };
