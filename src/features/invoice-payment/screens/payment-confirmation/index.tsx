@@ -1,9 +1,8 @@
-import { payInvoiceRequest } from '@/mocks/data/pay-invoice-request';
 import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { TextField } from '@/shared/components/text-field';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 
@@ -22,14 +21,26 @@ export const PaymentConfirmationScreen = () => {
     useState<PaymentOption>('pay-now');
   const { mutate, data } = usePayInvoice();
 
+  const dueDate = useMemo(() => {
+    switch (selectedPaymentOption) {
+      case 'pay-in-30-days':
+        const dueDate = new Date();
+        dueDate.setDate(dueDate.getDate() + 30);
+        return dueDate.toISOString();
+      case 'pay-now':
+      case 'split-12-months':
+        return new Date().toISOString();
+    }
+  }, [selectedPaymentOption]);
+
   const handlePayInvoice = useCallback(() => {
     mutate({
-      ...payInvoiceRequest,
+      dueDate,
       amount: amount ?? 0,
       receiverName,
       paymentOption: selectedPaymentOption,
     });
-  }, [amount, mutate, receiverName, selectedPaymentOption]);
+  }, [amount, dueDate, mutate, receiverName, selectedPaymentOption]);
 
   const handleValueChange = useCallback((value: PaymentOption) => {
     setSelectedPaymentOption(value);
