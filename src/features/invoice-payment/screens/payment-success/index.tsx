@@ -1,6 +1,6 @@
 import { EmptyState } from '@/shared/components/empty-state';
+import { Screen } from '@/shared/components/screen';
 import { useQueryClient } from '@tanstack/react-query';
-import { View } from 'react-native';
 import { PaymentSuccessCard } from '../../components/payment-success-card';
 import { PayInvoiceResponse } from '../../types/pay-invoice-response';
 
@@ -11,7 +11,7 @@ export const PaymentSuccessScreen = () => {
   if (!data) return <EmptyState title={'No Data'} />;
 
   return (
-    <View>
+    <Screen>
       <PaymentSuccessCard
         paymentId={data.paymentId}
         success={data.success}
@@ -20,6 +20,6 @@ export const PaymentSuccessScreen = () => {
         amount={data.amount}
         dueDate={data.dueDate}
       />
-    </View>
+    </Screen>
   );
 };

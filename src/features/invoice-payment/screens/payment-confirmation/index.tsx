@@ -4,10 +4,10 @@ import { ImagePicker } from '@/shared/components/image-picker';
 import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
+import { Screen } from '@/shared/components/screen';
 import { TextField } from '@/shared/components/text-field';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 import { parseInvoice } from '../../services/parse-invoice';
 
@@ -59,7 +59,7 @@ export const PaymentConfirmationScreen = () => {
   });
 
   return (
-    <View>
+    <Screen>
       <TextField
         value={receiverName}
         placeholder="Receiver..."
@@ -83,6 +83,6 @@ export const PaymentConfirmationScreen = () => {
       <ImagePicker onImagePicked={processPickedImage} />
       <PrimaryButton title={'Scan Invoice'} onPress={openScanner} />
       <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
-    </View>
+    </Screen>
   );
 };
