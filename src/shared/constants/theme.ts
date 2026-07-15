@@ -30,6 +30,7 @@ export const Colors = {
 
     points: '#F59E0B',
     reward: '#8B5CF6',
+    androidRipple: '#ffffff33',
   },
 
   dark: {
@@ -61,6 +62,7 @@ export const Colors = {
 
     points: '#FBBF24',
     reward: '#A78BFA',
+    androidRipple: '#ffffff33',
   },
 } as const;
 

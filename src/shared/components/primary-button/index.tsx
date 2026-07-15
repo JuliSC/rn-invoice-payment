@@ -1,6 +1,8 @@
 import { BorderRadius, FontSize, Spacing } from '@/shared/constants/theme';
 import { useTheme } from '@/shared/hooks/use-theme';
+import { useMemo } from 'react';
 import {
+  Platform,
   Pressable,
   StyleProp,
   StyleSheet,
@@ -23,16 +25,33 @@ export const PrimaryButton = ({
 }: Props) => {
   const theme = useTheme();
 
+  const themedStyle = useMemo(
+    () => ({
+      backgroundColor: theme.primary,
+    }),
+    [theme.primary],
+  );
+
+  const pressedStyle = useMemo(
+    () => ({
+      backgroundColor:
+        Platform.OS === 'ios' ? theme.primaryPressed : theme.primary,
+    }),
+    [theme.primary, theme.primaryPressed],
+  );
+
   return (
     <Pressable
-      style={[
+      style={({ pressed }) => [
         styles.button,
-        { backgroundColor: theme.primary },
+        themedStyle,
         disabled && styles.disabled,
         style,
+        pressed && pressedStyle,
       ]}
       onPress={onPress}
       disabled={disabled}
+      android_ripple={{ color: theme.androidRipple }}
     >
       <Text style={styles.buttonText}>{title}</Text>
     </Pressable>
