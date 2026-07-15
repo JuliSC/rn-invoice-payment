@@ -1,4 +1,4 @@
-import { BorderRadius, Spacing } from '@/shared/constants/theme';
+import { BorderRadius, FontSize, Spacing } from '@/shared/constants/theme';
 import { useTheme } from '@/shared/hooks/use-theme';
 import {
   Pressable,
@@ -29,11 +29,13 @@ export const PrimaryButton = ({ title, onPress, style }: Props) => {
 
 const styles = StyleSheet.create({
   button: {
-    padding: Spacing.four,
+    padding: Spacing.three,
     borderRadius: BorderRadius.medium,
   },
   buttonText: {
     color: 'white',
     fontWeight: 'bold',
+    textAlign: 'center',
+    fontSize: FontSize.md,
   },
 });
