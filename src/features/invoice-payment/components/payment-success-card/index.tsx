@@ -1,5 +1,6 @@
 import { BorderRadius } from '@/shared/constants/theme';
 import { useTheme } from '@/shared/hooks/use-theme';
+import { formatCurrency } from '@/shared/utils/currency';
 import { StyleSheet, Text, View } from 'react-native';
 
 interface Props {
@@ -27,7 +28,7 @@ export const PaymentSuccessCard = ({
       <Text>{paymentId}</Text>
       <Text>{paymentOption}</Text>
       <Text>{receiverName}</Text>
-      <Text>{amount}</Text>
+      <Text>{formatCurrency(amount)}</Text>
       <Text>{dueDate}</Text>
     </View>
   );
