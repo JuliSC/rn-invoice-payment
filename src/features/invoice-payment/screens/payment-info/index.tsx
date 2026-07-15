@@ -48,11 +48,13 @@ export const PaymentInfoScreen = () => {
     <Screen>
       <ScrollView contentContainerStyle={styles.container}>
         <TextField
+          label="Receiver"
           value={receiverName}
           placeholder="Receiver..."
           onChangeText={setReceiverName}
         />
         <NumberField
+          label="Amount"
           value={amount}
           placeholder="Amount..."
           onChangeValue={setAmount}
