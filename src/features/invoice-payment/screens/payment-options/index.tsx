@@ -19,13 +19,6 @@ export const PaymentOptionsScreen = () => {
   const { selectedPaymentOption, setSelectedPaymentOption } =
     usePayInvoiceStore();
 
-  const handleValueChange = useCallback(
-    (value: PaymentOption) => {
-      setSelectedPaymentOption(value);
-    },
-    [setSelectedPaymentOption],
-  );
-
   const handleContinue = useCallback(
     () => router.push('/payment-confirmation'),
     [],
@@ -37,7 +30,7 @@ export const PaymentOptionsScreen = () => {
         <Text style={styles.title}>When would you like to pay?</Text>
         <RadioGroup
           value={selectedPaymentOption}
-          onValueChange={handleValueChange}
+          onValueChange={setSelectedPaymentOption}
           options={paymentOptions}
         />
       </ScrollView>
