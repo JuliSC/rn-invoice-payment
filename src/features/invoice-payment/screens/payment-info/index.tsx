@@ -1,5 +1,5 @@
+import { CurrencyField } from '@/shared/components/currency-field';
 import { DateField } from '@/shared/components/date-field';
-import { NumberField } from '@/shared/components/number-field';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { Screen } from '@/shared/components/screen';
 import { TextField } from '@/shared/components/text-field';
@@ -53,11 +53,11 @@ export const PaymentInfoScreen = () => {
           placeholder="Receiver..."
           onChangeText={setReceiverName}
         />
-        <NumberField
-          label="Amount"
+        <CurrencyField
           value={amount}
-          placeholder="Amount..."
           onChangeValue={setAmount}
+          placeholder="Amount..."
+          label="Amount"
         />
         <DateField
           title="Select date"

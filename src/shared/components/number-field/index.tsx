@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { TextField } from './../text-field';
 
@@ -15,18 +15,24 @@ export const NumberField = ({
   onChangeValue,
   ...props
 }: NumberFieldProps) => {
-  const text = useMemo(() => {
-    return value?.toString() ?? '';
-  }, [value]);
+  const [editingText, setEditingText] = useState<string>();
+
+  const text = useMemo(
+    () => editingText ?? value?.toString() ?? '',
+    [editingText, value],
+  );
 
   const handleChangeText = useCallback(
     (text: string) => {
+      setEditingText(text);
+
       if (text === '') {
         onChangeValue(undefined);
         return;
       }
 
-      const number = Number(text);
+      const normalized = text.replace(',', '.');
+      const number = Number(normalized);
 
       if (!Number.isNaN(number)) {
         onChangeValue(number);
@@ -35,12 +41,17 @@ export const NumberField = ({
     [onChangeValue],
   );
 
+  const handleBlur = useCallback(() => {
+    setEditingText(undefined);
+  }, []);
+
   return (
     <TextField
       {...props}
       value={text}
       onChangeText={handleChangeText}
-      keyboardType="numeric"
+      onBlur={handleBlur}
+      keyboardType="decimal-pad"
     />
   );
 };

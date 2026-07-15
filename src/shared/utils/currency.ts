@@ -8,3 +8,7 @@ export function formatCurrency(
     currency,
   }).format(amountInMinorUnits / 100);
 }
+
+export function formatMinorUnits(minorUnits: number): string {
+  return (minorUnits / 100).toFixed(2);
+}
