@@ -5,7 +5,6 @@ import { FontSize } from '@/shared/constants/theme';
 import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 import { usePayInvoiceStore } from '../../store';
 
 type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
@@ -17,32 +16,19 @@ const paymentOptions: { label: string; value: PaymentOption }[] = [
 ] as const;
 
 export const PaymentOptionsScreen = () => {
-  const {
-    receiverName,
-    amount,
-    dueDate,
-    selectedPaymentOption,
-    setSelectedPaymentOption,
-  } = usePayInvoiceStore();
-
-  const { mutate } = usePayInvoice({
-    onSuccess: () => router.push('/payment-success'),
-  });
-
-  const handlePayInvoice = useCallback(() => {
-    mutate({
-      dueDate: dueDate.toISOString(),
-      amount: amount ?? 0,
-      receiverName,
-      paymentOption: selectedPaymentOption,
-    });
-  }, [amount, dueDate, mutate, receiverName, selectedPaymentOption]);
+  const { selectedPaymentOption, setSelectedPaymentOption } =
+    usePayInvoiceStore();
 
   const handleValueChange = useCallback(
     (value: PaymentOption) => {
       setSelectedPaymentOption(value);
     },
     [setSelectedPaymentOption],
+  );
+
+  const handleContinue = useCallback(
+    () => router.push('/payment-confirmation'),
+    [],
   );
 
   return (
@@ -56,7 +42,7 @@ export const PaymentOptionsScreen = () => {
         />
       </ScrollView>
       <View>
-        <PrimaryButton title={'Pay Invoice'} onPress={handlePayInvoice} />
+        <PrimaryButton title={'Continue'} onPress={handleContinue} />
       </View>
     </Screen>
   );
