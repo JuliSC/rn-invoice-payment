@@ -21,7 +21,7 @@ const paymentOptions: { label: string; value: PaymentOption }[] = [
   { label: 'Split In 12 Months', value: 'split-12-months' },
 ] as const;
 
-export const PaymentConfirmationScreen = () => {
+export const PaymentInfoScreen = () => {
   const [receiverName, setReceiverName] = useState('');
   const [amount, setAmount] = useState<number | undefined>(undefined);
   const [dueDate, setDueDate] = useState(new Date());

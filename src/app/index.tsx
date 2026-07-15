@@ -1,5 +1,5 @@
-import { PaymentConfirmationScreen } from '@/features/invoice-payment/screens/payment-confirmation';
+import { PaymentInfoScreen } from '@/features/invoice-payment/screens/payment-info';
 
 export default function Index() {
-  return <PaymentConfirmationScreen />;
+  return <PaymentInfoScreen />;
 }
