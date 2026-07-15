@@ -26,8 +26,6 @@ export const PaymentConfirmationScreen = () => {
     });
   }, [amount, dueDate, mutate, receiverName, selectedPaymentOption]);
 
-  console.log({ error });
-
   if (error) {
     return (
       <ErrorScreen
