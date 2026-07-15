@@ -1,6 +1,5 @@
 import { create } from 'zustand';
-
-export type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
+import { PaymentOption } from '../types/payment-option';
 
 type Store = {
   receiverName: string;

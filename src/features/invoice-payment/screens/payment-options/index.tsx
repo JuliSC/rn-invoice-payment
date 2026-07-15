@@ -6,8 +6,7 @@ import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { usePayInvoiceStore } from '../../store';
-
-type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
+import { PaymentOption } from '../../types/payment-option';
 
 const paymentOptions: { label: string; value: PaymentOption }[] = [
   { label: 'Pay Now', value: 'pay-now' },
