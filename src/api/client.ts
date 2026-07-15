@@ -4,6 +4,7 @@ import AxiosMockAdapter from 'axios-mock-adapter';
 import { axiosMockAdapterMethodMap } from '@/mocks/axios-mock-method-map';
 import { handlers } from '@/mocks/handlers';
 import { API_CONFIG } from './constants';
+import { mapAxiosError } from './map-axios-error';
 
 export interface ApiClient {
   post<TResponse, TBody>(path: string, body: TBody): Promise<TResponse>;
@@ -31,7 +32,12 @@ if (__DEV__) {
 
 export const createApiClient = (): ApiClient => ({
   async post(path, body) {
-    const { data } = await api.post(path, body);
-    return data;
+    try {
+      const { data } = await api.post(path, body);
+
+      return data;
+    } catch (error) {
+      throw mapAxiosError(error);
+    }
   },
 });
