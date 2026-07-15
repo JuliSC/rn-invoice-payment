@@ -8,10 +8,11 @@ import { Spacing } from '@/shared/constants/theme';
 import { usePickImage } from '@/shared/hooks/use-pick-image';
 import { useDocumentScanner } from '@/shared/hooks/use-scan-document';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 import { parseInvoice } from '../../services/parse-invoice';
+import { usePayInvoiceStore } from '../../store';
 
 type PaymentOption = 'pay-now' | 'pay-in-30-days' | 'split-12-months';
 
@@ -22,11 +23,16 @@ const paymentOptions: { label: string; value: PaymentOption }[] = [
 ] as const;
 
 export const PaymentInfoScreen = () => {
-  const [receiverName, setReceiverName] = useState('');
-  const [amount, setAmount] = useState<number | undefined>(undefined);
-  const [dueDate, setDueDate] = useState(new Date());
-  const [selectedPaymentOption, setSelectedPaymentOption] =
-    useState<PaymentOption>('pay-now');
+  const {
+    receiverName,
+    amount,
+    dueDate,
+    selectedPaymentOption,
+    setReceiverName,
+    setAmount,
+    setDueDate,
+    setSelectedPaymentOption,
+  } = usePayInvoiceStore();
 
   const { mutate } = usePayInvoice({
     onSuccess: () => router.push('/payment-success'),
@@ -41,20 +47,26 @@ export const PaymentInfoScreen = () => {
     });
   }, [amount, dueDate, mutate, receiverName, selectedPaymentOption]);
 
-  const handleValueChange = useCallback((value: PaymentOption) => {
-    setSelectedPaymentOption(value);
-  }, []);
+  const handleValueChange = useCallback(
+    (value: PaymentOption) => {
+      setSelectedPaymentOption(value);
+    },
+    [setSelectedPaymentOption],
+  );
 
-  const processPickedImage = useCallback(async (uri: string) => {
-    try {
-      const result = await parseInvoice(uri);
-      if (result.amount) setAmount(result.amount);
-      if (result.receiverName) setReceiverName(result.receiverName);
-      if (result.dueDate) setDueDate(result.dueDate);
-    } catch (error) {
-      console.error('Error recognizing text:', error);
-    }
-  }, []);
+  const processPickedImage = useCallback(
+    async (uri: string) => {
+      try {
+        const result = await parseInvoice(uri);
+        if (result.amount) setAmount(result.amount);
+        if (result.receiverName) setReceiverName(result.receiverName);
+        if (result.dueDate) setDueDate(result.dueDate);
+      } catch (error) {
+        console.error('Error recognizing text:', error);
+      }
+    },
+    [setAmount, setDueDate, setReceiverName],
+  );
 
   const { openScanner } = useDocumentScanner({
     onDocumentScanned: processPickedImage,
