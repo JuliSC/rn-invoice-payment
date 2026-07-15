@@ -1,3 +1,4 @@
+import { ErrorScreen } from '@/shared/components/error-screen';
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { Screen } from '@/shared/components/screen';
 import { BorderRadius } from '@/shared/constants/theme';
@@ -12,7 +13,7 @@ export const PaymentConfirmationScreen = () => {
   const { receiverName, amount, dueDate, selectedPaymentOption } =
     usePayInvoiceStore();
 
-  const { mutate } = usePayInvoice({
+  const { mutate, error, reset } = usePayInvoice({
     onSuccess: () => router.push('/payment-success'),
   });
 
@@ -24,6 +25,19 @@ export const PaymentConfirmationScreen = () => {
       paymentOption: selectedPaymentOption,
     });
   }, [amount, dueDate, mutate, receiverName, selectedPaymentOption]);
+
+  console.log({ error });
+
+  if (error) {
+    return (
+      <ErrorScreen
+        description={error.message}
+        errorCode={error.code}
+        primaryButtonTitle={'Back to confirmation'}
+        onPrimaryPress={reset}
+      />
+    );
+  }
 
   return (
     <Screen style={styles.container}>
