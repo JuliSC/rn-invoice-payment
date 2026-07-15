@@ -111,7 +111,7 @@ Deterministic and fast to implement for common invoice formats (label detection,
 
 Avoids rounding errors when exchanging currency values; UI formats the integer cents for display. Tradeoff: requires consistent backend contract.
 
-### ### Mock backend with axios-mock-adapter
+### Mock backend with axios-mock-adapter
 
 msw has limited RN/Expo support; axios-mock-adapter is simple to integrate for rapid dev testing. Tradeoff: less realistic than a separate mock server.
 
