@@ -1,9 +1,10 @@
 import { PrimaryButton } from '@/shared/components/primary-button';
 import { RadioGroup } from '@/shared/components/radio-group';
 import { Screen } from '@/shared/components/screen';
+import { FontSize } from '@/shared/constants/theme';
 import { router } from 'expo-router';
 import { useCallback } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { usePayInvoice } from '../../hooks/mutations/use-pay-invoice';
 import { usePayInvoiceStore } from '../../store';
 
@@ -47,6 +48,7 @@ export const PaymentOptionsScreen = () => {
   return (
     <Screen>
       <ScrollView>
+        <Text style={styles.title}>When would you like to pay?</Text>
         <RadioGroup
           value={selectedPaymentOption}
           onValueChange={handleValueChange}
@@ -59,3 +61,9 @@ export const PaymentOptionsScreen = () => {
     </Screen>
   );
 };
+
+const styles = StyleSheet.create({
+  title: {
+    fontSize: FontSize.xl,
+  },
+});
