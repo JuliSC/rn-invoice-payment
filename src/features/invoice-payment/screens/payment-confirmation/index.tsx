@@ -47,9 +47,7 @@ export const PaymentConfirmationScreen = () => {
           source={require('@/assets/images/real-id-logo.png')}
         />
       </View>
-      <View>
-        <PrimaryButton title={'Confirm Payment'} onPress={handlePayInvoice} />
-      </View>
+      <PrimaryButton title={'Confirm Payment'} onPress={handlePayInvoice} />
     </Screen>
   );
 };
