@@ -67,9 +67,10 @@ npm run lint       # ESLint
 
 ### Notes
 
-- OCR and document scanning rely on native modules and require an Expo development build.
-- The iOS simulator has limited camera support. During development, the Android Emulator was primarily used for scanning, while the image picker provided a convenient fallback for testing with static invoice images.
+- OCR and document scanning rely on native modules and therefore require an Expo development build.
+- The current OCR implementation uses `@infinitered/react-native-mlkit-text-recognition`. During development, this dependency prevented the application from running on the iOS Simulator, so OCR functionality was implemented and validated on the Android Emulator.
 - The Android Emulator must have access to the Google Play Store in order to use document scanning.
+- The image picker can be used as an alternative when testing OCR with static invoice images.
 
 ## Development Process
 
@@ -101,7 +102,7 @@ Expo provides a productive developer experience and reduces native maintenance o
 
 ### Use react-native-document-scanner-plugin and ML Kit for OCR
 
-document-scanner provides cropping/alignment; ML Kit supports fast offline recognition. Tradeoff: native dependency requires dev builds and emulator/device testing.
+`react-native-document-scanner-plugin` provides automatic document detection, cropping, and perspective correction, while ML Kit enables fast offline OCR. This combination provided a practical solution for the challenge. For a production system, however, I would likely evaluate cloud document intelligence services to improve extraction accuracy across a wider range of invoice layouts.
 
 ### Parse OCR blocks with rule-based heuristics
 
