@@ -25,7 +25,12 @@ export const PrimaryButton = ({
 
   return (
     <Pressable
-      style={[styles.button, { backgroundColor: theme.primary }, style]}
+      style={[
+        styles.button,
+        { backgroundColor: theme.primary },
+        disabled && styles.disabled,
+        style,
+      ]}
       onPress={onPress}
       disabled={disabled}
     >
@@ -44,5 +49,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     fontSize: FontSize.md,
+  },
+  disabled: {
+    opacity: 0.6,
   },
 });
