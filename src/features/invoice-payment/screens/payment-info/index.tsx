@@ -7,7 +7,7 @@ import { Spacing } from '@/shared/constants/theme';
 import { usePickImage } from '@/shared/hooks/use-pick-image';
 import { useDocumentScanner } from '@/shared/hooks/use-scan-document';
 import { router } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { parseInvoice } from '../../services/parse-invoice';
 import { usePayInvoiceStore } from '../../store';
@@ -44,6 +44,10 @@ export const PaymentInfoScreen = () => {
 
   const handleContinue = useCallback(() => router.push('/payment-options'), []);
 
+  const isButtonDisabled = useMemo(() => {
+    return !receiverName || !amount;
+  }, [amount, receiverName]);
+
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.container}>
@@ -69,7 +73,11 @@ export const PaymentInfoScreen = () => {
         <PrimaryButton title={'📸 Scan Invoice'} onPress={openScanner} />
       </ScrollView>
       <View>
-        <PrimaryButton title={'Continue'} onPress={handleContinue} />
+        <PrimaryButton
+          title={'Continue'}
+          onPress={handleContinue}
+          disabled={isButtonDisabled}
+        />
       </View>
     </Screen>
   );

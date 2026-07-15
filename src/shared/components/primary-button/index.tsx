@@ -12,15 +12,22 @@ interface Props {
   title: string;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  disabled?: boolean;
 }
 
-export const PrimaryButton = ({ title, onPress, style }: Props) => {
+export const PrimaryButton = ({
+  title,
+  onPress,
+  style,
+  disabled = false,
+}: Props) => {
   const theme = useTheme();
 
   return (
     <Pressable
       style={[styles.button, { backgroundColor: theme.primary }, style]}
       onPress={onPress}
+      disabled={disabled}
     >
       <Text style={styles.buttonText}>{title}</Text>
     </Pressable>
